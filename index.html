@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Spice Garden | Digital Menu by Muhammad Hasnain</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <div class="mobile-logo">
+            <i class="fas fa-utensils"></i>
+            <h2>Spice Garden</h2>
+        </div>
+        <button class="mobile-cart-btn" onclick="openCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-badge" id="mobileCartBadge">0</span>
+        </button>
+    </div>
+
+    <div class="container">
+        
+        <!-- LEFT SIDEBAR - Business Impact -->
+        <aside class="sidebar">
+            <div class="restaurant-info">
+                <div class="logo-area">
+                    <i class="fas fa-utensils"></i>
+                    <h1>Spice <span>Garden</span></h1>
+                    <p>Authentic Pakistani & Chinese</p>
+                </div>
+                
+                <div class="rating-box">
+                    <div class="stars">★★★★★</div>
+                    <span>4.8 (2,340+ reviews)</span>
+                </div>
+
+                <!-- BUSINESS IMPACT SECTION - Important for client -->
+                <div class="impact-section">
+                    <h3><i class="fas fa-chart-line"></i> Business Impact</h3>
+                    <div class="impact-card success">
+                        <i class="fas fa-arrow-up"></i>
+                        <div>
+                            <strong>Sales Increased</strong>
+                            <span>+40% in 2 months</span>
+                        </div>
+                    </div>
+                    <div class="impact-card success">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Wait Time Reduced</strong>
+                            <span>20min → 5min</span>
+                        </div>
+                    </div>
+                    <div class="impact-card success">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Order Accuracy</strong>
+                            <span>70% → 98%</span>
+                        </div>
+                    </div>
+                    <div class="impact-card warning">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <strong>Monthly Customers</strong>
+                            <span>500 → 700+</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Client Testimonial -->
+                <div class="testimonial">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Muhammad Hasnain ne hamara restaurant digital bana diya. Ab orders automatic aate hain, sales 40% badh gayi. Highly recommended!"</p>
+                    <div class="client">
+                        <strong>- Rizwan Ahmed</strong>
+                        <span>Owner, Spice Garden</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT - Menu -->
+        <main class="main-content">
+            <div class="hero-banner">
+                <h2>📍 Welcome to Spice Garden</h2>
+                <p>Scan QR code or order directly from your phone • No waiting time</p>
+            </div>
+
+            <!-- Categories -->
+            <div class="categories-wrapper">
+                <button class="category-btn active" data-category="all">🍽️ All Items</button>
+                <button class="category-btn" data-category="appetizers">🌯 Appetizers</button>
+                <button class="category-btn" data-category="bbq">🔥 BBQ & Grill</button>
+                <button class="category-btn" data-category="curries">🍛 Curries</button>
+                <button class="category-btn" data-category="rice">🍚 Rice & Biryani</button>
+                <button class="category-btn" data-category="bread">🥖 Breads</button>
+                <button class="category-btn" data-category="drinks">🥤 Drinks</button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="menu-grid" id="menuGrid">
+                <!-- Menu items will be added by JavaScript -->
+            </div>
+        </main>
+
+        <!-- RIGHT CART PANEL -->
+        <div class="cart-panel" id="cartPanel">
+            <div class="cart-header">
+                <h2><i class="fas fa-shopping-cart"></i> Your Order</h2>
+                <button class="close-cart" onclick="closeCart()">&times;</button>
+            </div>
+
+            <div class="cart-items-list" id="cartItemsList">
+                <div class="empty-cart">
+                    <i class="fas fa-shopping-basket"></i>
+                    <p>Cart is empty</p>
+                    <small>Add items from the menu</small>
+                </div>
+            </div>
+
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">PKR 0</span>
+                </div>
+                <div class="summary-row">
+                    <span>GST (5%):</span>
+                    <span id="tax">PKR 0</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="total">PKR 0</span>
+                </div>
+                <button class="checkout-btn" onclick="placeOrder()">
+                    <i class="fas fa-check-circle"></i> Place Order
+                </button>
+            </div>
+
+            <!-- Recent Orders History -->
+            <div class="order-history">
+                <h3><i class="fas fa-history"></i> Recent Orders</h3>
+                <div id="orderHistoryList">
+                    <p class="no-orders">No orders yet</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overlay for mobile -->
+        <div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+    </div>
+
+    <!-- Floating Cart Button (Mobile) -->
+    <div class="floating-cart" onclick="openCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="floatingCartBadge">0</span>
+    </div>
+
+    <footer>
+        <p>© 2024 Muhammad Hasnain | Digital Solution for Spice Garden Restaurant</p>
+        <p><i class="fas fa-qrcode"></i> Scan QR to order • Free delivery on orders above PKR 1000</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
